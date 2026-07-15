@@ -1,0 +1,52 @@
+<!-- templates/index.html -->
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="hero">
+    <h1>Luxury <span>You Can Feel</span></h1>
+    <p>Your Mood. Our Perfume.</p>
+    <div class="tagline">✦ For every mood, there's a scent that speaks you ✦</div>
+</section>
+
+<!-- Mood Section -->
+<section class="mood-section">
+    <h2>Find Your <span>Mood</span></h2>
+    <div class="mood-grid">
+        {% for mood in moods %}
+        <div class="mood-card">{{ mood }}</div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Products Section -->
+<section class="products-section" id="products">
+    <h2>Our <span>Collection</span></h2>
+    <p class="sub-text">Luxury inspired by your every moment</p>
+
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <a href="/product/{{ product.id }}">
+                <span class="product-img">{{ product.image }}</span>
+                <h3>{{ product.name }}</h3>
+                <div class="brand">✦ {{ product.brand }}</div>
+                <div class="desc">{{ product.description }}</div>
+                <div class="price">
+                    ${{ "%.2f"|format(product.price) }}
+                    <small>${{ "%.2f"|format(product.original_price) }}</small>
+                </div>
+            </a>
+            <div class="btn-group">
+                <button class="btn btn-cart" onclick="addToCart({{ product.id }}, this)">
+                    <i class="fas fa-plus"></i> Add
+                </button>
+                <a href="/product/{{ product.id }}" class="btn btn-view">View More</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

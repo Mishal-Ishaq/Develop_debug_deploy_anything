@@ -1,0 +1,43 @@
+<!-- templates/product_detail.html -->
+{% extends "base.html" %}
+
+{% block content %}
+
+<section style="padding: 60px 40px; max-width: 900px; margin: 0 auto;">
+    <a href="/" style="color: #d4af37; text-decoration: none; font-weight: 600;">
+        ← Back to Shop
+    </a>
+    
+    <div style="display: flex; flex-wrap: wrap; gap: 40px; margin-top: 30px; background: #fff; padding: 40px; border-radius: 20px; box-shadow: 0 6px 20px rgba(0,0,0,0.06);">
+        
+        <!-- Product Image -->
+        <div style="flex: 1; min-width: 250px; text-align: center; font-size: 120px; padding: 20px; background: #f8f5f0; border-radius: 16px;">
+            {{ product.image }}
+        </div>
+        
+        <!-- Product Details -->
+        <div style="flex: 2; min-width: 280px;">
+            <h1 style="font-size: 36px; font-weight: 300; margin-bottom: 4px;">{{ product.name }}</h1>
+            <div style="color: #d4af37; font-weight: 600; font-size: 18px; letter-spacing: 1px;">✦ {{ product.brand }}</div>
+            
+            <div style="margin: 20px 0;">
+                <span style="font-size: 32px; font-weight: 700; color: #1a1a1a;">${{ "%.2f"|format(product.price) }}</span>
+                <span style="font-size: 20px; color: #999; text-decoration: line-through; margin-left: 12px;">${{ "%.2f"|format(product.original_price) }}</span>
+            </div>
+            
+            <p style="font-size: 18px; color: #555; line-height: 1.8; margin: 16px 0;">{{ product.details }}</p>
+            
+            <div style="background: #f8f5f0; padding: 12px 20px; border-radius: 40px; display: inline-block; margin: 12px 0;">
+                <strong>Mood:</strong> {{ product.mood }}
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <button class="btn btn-cart" onclick="addToCart({{ product.id }}, this)" style="padding: 14px 40px; font-size: 16px;">
+                    <i class="fas fa-shopping-bag"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

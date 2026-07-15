@@ -1,0 +1,606 @@
+<!-- templates/base.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parfum Studyo - Luxury You Can Feel</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    
+    <!-- Custom CSS -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f8f5f0;
+            color: #2c2c2c;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #1a1a1a;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #d4af37;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+        .logo span {
+            color: #fff;
+            font-weight: 300;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links a {
+            color: #eee;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .nav-links a:hover {
+            color: #d4af37;
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 22px;
+            color: #fff;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .cart-icon:hover {
+            color: #d4af37;
+        }
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -14px;
+            background: #d4af37;
+            color: #1a1a1a;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 50%;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #1a1a1a 60%, #2a2a2a);
+            color: #fff;
+            padding: 80px 40px 60px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 300;
+            letter-spacing: 4px;
+        }
+        .hero h1 span {
+            color: #d4af37;
+            font-weight: 700;
+        }
+        .hero p {
+            font-size: 22px;
+            color: #ccc;
+            margin-top: 12px;
+            font-style: italic;
+        }
+        .hero .tagline {
+            font-size: 18px;
+            color: #d4af37;
+            margin-top: 8px;
+            letter-spacing: 3px;
+        }
+
+        /* Mood Section */
+        .mood-section {
+            padding: 50px 40px 30px;
+            text-align: center;
+            background: #fff;
+        }
+        .mood-section h2 {
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+        .mood-section h2 span {
+            color: #d4af37;
+            font-weight: 600;
+        }
+        .mood-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 30px;
+        }
+        .mood-card {
+            background: #f8f5f0;
+            padding: 18px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 15px;
+            color: #1a1a1a;
+            border: 1px solid #e0d6c8;
+            transition: 0.3s;
+        }
+        .mood-card:hover {
+            background: #d4af37;
+            color: #fff;
+            border-color: #d4af37;
+            transform: scale(1.03);
+        }
+
+        /* Products */
+        .products-section {
+            padding: 50px 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .products-section h2 {
+            font-size: 34px;
+            font-weight: 300;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .products-section h2 span {
+            color: #d4af37;
+            font-weight: 600;
+        }
+        .sub-text {
+            text-align: center;
+            color: #777;
+            margin-bottom: 40px;
+            font-size: 16px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px 20px 26px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid #eee;
+            cursor: pointer;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.10);
+            border-color: #d4af37;
+        }
+        .product-card a {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .product-img {
+            font-size: 56px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .product-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 6px 0 4px;
+        }
+        .product-card .brand {
+            color: #d4af37;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .product-card .desc {
+            font-size: 14px;
+            color: #666;
+            margin: 8px 0 12px;
+            min-height: 40px;
+        }
+        .product-card .price {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+        }
+        .product-card .price small {
+            font-size: 14px;
+            font-weight: 400;
+            color: #999;
+            text-decoration: line-through;
+            margin-left: 8px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-cart {
+            background: #1a1a1a;
+            color: #fff;
+        }
+        .btn-cart:hover {
+            background: #d4af37;
+            color: #1a1a1a;
+            transform: scale(1.04);
+        }
+
+        .btn-view {
+            background: transparent;
+            color: #1a1a1a;
+            border: 1.5px solid #1a1a1a;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-view:hover {
+            background: #1a1a1a;
+            color: #fff;
+        }
+
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 380px;
+            height: 100%;
+            background: #fff;
+            box-shadow: -8px 0 30px rgba(0,0,0,0.2);
+            padding: 30px 25px;
+            transition: 0.4s ease;
+            z-index: 9999;
+            overflow-y: auto;
+        }
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-sidebar h2 {
+            font-size: 26px;
+            font-weight: 300;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cart-sidebar h2 i {
+            cursor: pointer;
+            color: #999;
+            font-size: 22px;
+        }
+        .cart-sidebar h2 i:hover {
+            color: #c0392b;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 15px;
+            align-items: center;
+        }
+        .cart-item .item-name {
+            font-weight: 500;
+            flex: 1;
+        }
+        .cart-item .item-price {
+            color: #d4af37;
+            font-weight: 700;
+            margin: 0 10px;
+        }
+        .cart-item .item-qty {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .cart-item .item-qty button {
+            background: #f0ece6;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        .cart-item .item-qty button:hover {
+            background: #d4af37;
+            color: #fff;
+        }
+
+        .cart-total {
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 20px;
+            text-align: right;
+            border-top: 2px solid #1a1a1a;
+            padding-top: 16px;
+        }
+        .btn-checkout {
+            width: 100%;
+            padding: 14px;
+            background: #d4af37;
+            color: #1a1a1a;
+            font-weight: 700;
+            border: none;
+            border-radius: 40px;
+            margin-top: 16px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-checkout:hover {
+            background: #1a1a1a;
+            color: #d4af37;
+        }
+        .empty-cart {
+            text-align: center;
+            color: #999;
+            padding: 40px 0;
+            font-size: 18px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            color: #aaa;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 20px;
+            font-size: 14px;
+            border-top: 2px solid #d4af37;
+        }
+        .footer span {
+            color: #d4af37;
+        }
+
+        /* Toast */
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1a1a1a;
+            color: #d4af37;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            z-index: 99999;
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 12px;
+                padding: 16px 20px;
+            }
+            .nav-links {
+                gap: 18px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 34px;
+            }
+            .hero p {
+                font-size: 18px;
+            }
+            .mood-grid {
+                gap: 12px;
+            }
+            .mood-card {
+                padding: 12px 18px;
+                font-size: 13px;
+            }
+            .products-section {
+                padding: 30px 16px;
+            }
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="/" class="logo">PARFUM <span>STUDYO</span></a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/#products">Shop</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+            <li>
+                <a class="cart-icon" onclick="toggleCart()">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">{{ cart_count or 0 }}</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    {% block content %}{% endblock %}
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <h2>
+            🛍️ Your Cart
+            <i class="fas fa-times" onclick="toggleCart()"></i>
+        </h2>
+        <div id="cartItems">
+            <div class="empty-cart">Your cart is empty.</div>
+        </div>
+        <div class="cart-total" id="cartTotal">Total: $0.00</div>
+        <button class="btn-checkout" onclick="checkout()">Proceed to Checkout</button>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        &copy; 2026 <span>PARFUM STUDYO</span> — Luxury You Can Feel.
+        <br style="display:none;" />
+        <span style="color:#666; font-size:12px;">Inspired by elegance. Crafted for you.</span>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <!-- JavaScript -->
+    <script>
+        // Toggle Cart
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('open');
+        }
+
+        // Add to Cart
+        function addToCart(productId, btn) {
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+            btn.disabled = true;
+
+            fetch('/add-to-cart', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ product_id: productId, quantity: 1 })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('cartCount').textContent = data.cart_count;
+                    showToast(data.message);
+                    updateCartUI();
+                } else {
+                    showToast('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                showToast('Error adding to cart');
+                console.error(error);
+            })
+            .finally(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            });
+        }
+
+        // View Product (navigate to detail page)
+        function viewProduct(productId) {
+            window.location.href = '/product/' + productId;
+        }
+
+        // Update Cart UI
+        function updateCartUI() {
+            fetch('/cart-data')
+            .then(response => response.json())
+            .then(data => {
+                // This will be implemented with a proper API endpoint
+                // For now, reload page to update cart
+                location.reload();
+            })
+            .catch(() => {
+                location.reload();
+            });
+        }
+
+        // Checkout
+        function checkout() {
+            fetch('/checkout', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showToast(data.message);
+                    document.getElementById('cartCount').textContent = '0';
+                    document.getElementById('cartItems').innerHTML = '<div class="empty-cart">Your cart is empty.</div>';
+                    document.getElementById('cartTotal').textContent = 'Total: $0.00';
+                    setTimeout(() => toggleCart(), 1500);
+                } else {
+                    showToast('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                showToast('Error processing checkout');
+                console.error(error);
+            });
+        }
+
+        // Show Toast
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast-msg';
+            toast.textContent = message;
+            container.appendChild(toast);
+            
+            setTimeout(() => toast.style.opacity = '1', 50);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+
+        // Open cart when cart icon is clicked on mobile
+        document.addEventListener('DOMContentLoaded', function() {
+            // Any initial setup
+        });
+    </script>
+
+</body>
+</html>
