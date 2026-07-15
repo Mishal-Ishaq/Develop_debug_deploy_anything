@@ -1,43 +1,133 @@
-<!-- templates/product_detail.html -->
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail - Perfume Studio</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f9f3f0;
+            margin: 0;
+            padding: 40px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .back-link {
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .product-detail {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        .product-image {
+            flex: 1;
+            min-width: 250px;
+        }
+        .product-image img {
+            width: 100%;
+            border-radius: 15px;
+            background: #eee;
+            padding: 20px;
+        }
+        .product-info {
+            flex: 1;
+            min-width: 250px;
+        }
+        .product-info h1 {
+            color: #6b4c3b;
+            font-size: 32px;
+            margin: 0 0 10px;
+        }
+        .brand {
+            color: #999;
+            font-size: 18px;
+            margin: 0 0 15px;
+        }
+        .description {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        .price-section {
+            margin: 25px 0;
+        }
+        .current-price {
+            font-size: 28px;
+            color: #6b4c3b;
+            font-weight: bold;
+        }
+        .original-price {
+            font-size: 18px;
+            color: #aaa;
+            text-decoration: line-through;
+            margin-left: 15px;
+        }
+        .btn-add {
+            background: #6b4c3b;
+            color: white;
+            padding: 14px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        .btn-add:hover {
+            background: #8b6b5b;
+        }
+        .btn-view {
+            background: transparent;
+            color: #6b4c3b;
+            padding: 14px 40px;
+            border: 2px solid #6b4c3b;
+            border-radius: 30px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        .btn-view:hover {
+            background: #6b4c3b;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Back to Shop</a>
 
-{% block content %}
-
-<section style="padding: 60px 40px; max-width: 900px; margin: 0 auto;">
-    <a href="/" style="color: #d4af37; text-decoration: none; font-weight: 600;">
-        ← Back to Shop
-    </a>
-    
-    <div style="display: flex; flex-wrap: wrap; gap: 40px; margin-top: 30px; background: #fff; padding: 40px; border-radius: 20px; box-shadow: 0 6px 20px rgba(0,0,0,0.06);">
-        
-        <!-- Product Image -->
-        <div style="flex: 1; min-width: 250px; text-align: center; font-size: 120px; padding: 20px; background: #f8f5f0; border-radius: 16px;">
-            {{ product.image }}
-        </div>
-        
-        <!-- Product Details -->
-        <div style="flex: 2; min-width: 280px;">
-            <h1 style="font-size: 36px; font-weight: 300; margin-bottom: 4px;">{{ product.name }}</h1>
-            <div style="color: #d4af37; font-weight: 600; font-size: 18px; letter-spacing: 1px;">✦ {{ product.brand }}</div>
-            
-            <div style="margin: 20px 0;">
-                <span style="font-size: 32px; font-weight: 700; color: #1a1a1a;">${{ "%.2f"|format(product.price) }}</span>
-                <span style="font-size: 20px; color: #999; text-decoration: line-through; margin-left: 12px;">${{ "%.2f"|format(product.original_price) }}</span>
+        <div class="product-detail">
+            <div class="product-image">
+                <img src="https://via.placeholder.com/400x400/f9f3f0/6b4c3b?text=Perfume" alt="Product">
             </div>
-            
-            <p style="font-size: 18px; color: #555; line-height: 1.8; margin: 16px 0;">{{ product.details }}</p>
-            
-            <div style="background: #f8f5f0; padding: 12px 20px; border-radius: 40px; display: inline-block; margin: 12px 0;">
-                <strong>Mood:</strong> {{ product.mood }}
-            </div>
-            
-            <div style="margin-top: 30px;">
-                <button class="btn btn-cart" onclick="addToCart({{ product.id }}, this)" style="padding: 14px 40px; font-size: 16px;">
-                    <i class="fas fa-shopping-bag"></i> Add to Cart
-                </button>
+            <div class="product-info">
+                <h1>Rose Bliss</h1>
+                <p class="brand">🌸 By Bloom Fragrances</p>
+                <p class="description">
+                    A romantic blend of fresh roses, jasmine, and a hint of vanilla. 
+                    Perfect for evening wear and special occasions.
+                </p>
+                <div class="price-section">
+                    <span class="current-price">$45.00</span>
+                    <span class="original-price">$60.00</span>
+                </div>
+                <button class="btn-add">Add to Cart</button>
+                <button class="btn-view">View Details</button>
             </div>
         </div>
     </div>
-</section>
-
-{% endblock %}
+</body>
+</html>
